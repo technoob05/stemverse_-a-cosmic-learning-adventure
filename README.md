@@ -99,7 +99,7 @@ npm install
 
 # Set up your environment
 cp .env.example .env.local
-# Add your Gemini API key to .env.local
+# For private local development only, add a restricted development key to .env.local
 ```
 
 ### Environment Setup
@@ -107,17 +107,19 @@ cp .env.example .env.local
 Create a `.env.local` file in the root directory:
 
 ```bash
-# Required: Google Gemini API Keys (use the same API key for all three)
-GEMINI_API_KEY=AIzaSyCwg1omBoK9kSWwmjJ3BWFb0CO7oEAAJVU
-VITE_GOOGLE_API_KEY=AIzaSyCwg1omBoK9kSWwmjJ3BWFb0CO7oEAAJVU
-VITE_GEMINI_API_KEY=AIzaSyCwg1omBoK9kSWwmjJ3BWFb0CO7oEAAJVU
+# Local development only (use the same restricted development key for all three)
+GEMINI_API_KEY=YOUR_LOCAL_DEV_GEMINI_KEY
+VITE_GOOGLE_API_KEY=YOUR_LOCAL_DEV_GEMINI_KEY
+VITE_GEMINI_API_KEY=YOUR_LOCAL_DEV_GEMINI_KEY
 
 # Optional: Analytics and monitoring
 VITE_ANALYTICS_ID=your_analytics_id
 VITE_SENTRY_DSN=your_sentry_dsn
 ```
 
-> **⚠️ Important**: Replace the API key above with your own Gemini API key. The project requires all three environment variables for different components to function properly.
+> **⚠️ Security: local development only.** The current frontend uses Gemini directly; Vite exposes `VITE_*` variables to client code and the Vite configuration also substitutes `GEMINI_API_KEY` into the browser bundle. A private environment variable in a hosting dashboard does not keep it private once bundled. For local testing, use a separate, restricted development key with low quotas; never commit `.env.local` or use an owner/production secret in any of these three variables.
+>
+> **Public deployments:** Do not deploy a key-bearing client bundle. Until the AI calls are moved behind a server-side endpoint (with authorization, rate limits and abuse controls), leave owner/production keys out of the client build environment. A safe public AI-enabled deployment requires that migration; this project currently provides only the client-side implementation.
 
 ### Launch STEMverse
 
@@ -125,10 +127,10 @@ VITE_SENTRY_DSN=your_sentry_dsn
 # Start the development server
 npm run dev
 
-# Build for production
+# Build for local verification only (do not publish a key-bearing build)
 npm run build
 
-# Preview production build
+# Preview the build locally
 npm run preview
 ```
 
