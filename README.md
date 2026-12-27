@@ -108,9 +108,9 @@ Create a `.env.local` file in the root directory:
 
 ```bash
 # Required: Google Gemini API Keys (use the same API key for all three)
-GEMINI_API_KEY=AIzaSyCwg1omBoK9kSWwmjJ3BWFb0CO7oEAAJVU
-VITE_GOOGLE_API_KEY=AIzaSyCwg1omBoK9kSWwmjJ3BWFb0CO7oEAAJVU
-VITE_GEMINI_API_KEY=AIzaSyCwg1omBoK9kSWwmjJ3BWFb0CO7oEAAJVU
+GEMINI_API_KEY=your_gemini_api_key
+VITE_GOOGLE_API_KEY=your_gemini_api_key
+VITE_GEMINI_API_KEY=your_gemini_api_key
 
 # Optional: Analytics and monitoring
 VITE_ANALYTICS_ID=your_analytics_id
